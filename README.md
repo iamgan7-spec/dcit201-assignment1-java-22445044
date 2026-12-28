@@ -4,35 +4,44 @@
 **Student ID:** 22445044  
 **Course:** DCIT 201
 
-This project demonstrates the four major object-oriented programming principles in Java.
+## Answers to the README Questions
 
-## Questions
-1. **Encapsulation:** Mobile Money wallet with private fields, deposits, withdrawals, transfers and PIN validation.
-2. **Inheritance:** Vehicle hierarchy with specialised vehicle subclasses and overridden fare calculations.
-3. **Polymorphism:** Employee payroll system using method overloading, overriding and runtime polymorphism.
-4. **Abstraction:** Notification system using an abstract class, an interface and concrete notification types.
+### Question 1 – Encapsulation (MoMoWallet)
 
-## Project structure
-- `q1-encapsulation/` – MoMoWallet and WalletTest
-- `q2-inheritance/` – Vehicle subclasses and VehicleTest
-- `q3-polymorphism/` – Employee subclasses, Payroll and PayrollTest
-- `q4-abstraction/` – Notification classes, Schedulable and NotificationTest
+Encapsulation protects an object's internal data by restricting direct access to its fields. The `MoMoWallet` class uses private fields and public methods to control how its balance and PIN are accessed.
 
-## Compile and run
-Open a terminal in the relevant question folder. For example:
+I did not provide a public `setBalance()` method because it could allow users to change their wallet balance directly without following the proper deposit and withdrawal procedures. Similarly, exposing the PIN through a getter would create a security risk.
 
-```bash
-javac MoMoWallet.java WalletTest.java
-java WalletTest
-```
+Making the balance public would also be dangerous because external code could modify it without validation, potentially resulting in incorrect transactions.
 
-Use the corresponding source files and test class in each other folder.
+### Question 2 – Inheritance (Vehicle)
 
-## Concepts demonstrated
-Encapsulation, inheritance, polymorphism, abstraction, method overloading, method overriding, abstract classes, interfaces and access modifiers.
+Inheritance allows a class to acquire properties and methods from another class. In this assignment, `Trotro`, `Taxi`, and `IntercityBus` inherit from the `Vehicle` class, while `VipBus` extends `IntercityBus`.
 
-## Tools
-Java JDK, Visual Studio Code, Git and GitHub.
+This reduces code duplication and allows related vehicle classes to share common attributes and behaviours.
 
-## AI assistance
-AI tools were used as a learning and debugging aid. The student should review, test and understand the submitted implementation and follow the course's AI-use disclosure rules.
+The `final` keyword prevents a method from being overridden in a subclass. Attempting to override a final method causes a compilation error because Java does not allow subclasses to change that method's implementation.
+
+### Question 3 – Polymorphism (Employee)
+
+Polymorphism allows objects of different classes to be treated through a common parent type.
+
+Method overloading occurs when multiple methods have the same name but different parameter lists. It is resolved at compile time.
+
+Method overriding occurs when a subclass provides its own implementation of a method inherited from its parent class. It is resolved at runtime.
+
+Using an `Employee[]` array allows objects of different employee subclasses, such as `HourlyEmployee`, `CommissionEmployee`, and `Intern`, to be stored together. When an overridden method is called, Java executes the implementation belonging to the actual object.
+
+### Question 4 – Abstraction (Notification)
+
+Abstraction hides implementation details and exposes only the essential operations required by the user.
+
+The `Notification` abstract class defines a common structure for different notification types. The `SmsNotification`, `EmailNotification`, and `PushNotification` classes provide their own implementations.
+
+An abstract class cannot be instantiated directly because it may contain abstract methods that have no implementation. A concrete subclass must implement the required abstract methods before its objects can be created.
+
+An abstract class can contain both abstract and implemented methods, fields, and constructors. An interface primarily defines a contract that implementing classes must follow. A class can also implement multiple interfaces.
+
+## AI Assistance Statement
+
+AI assistance was used to support understanding of Java concepts, implementation, debugging, and README documentation. The code was reviewed and tested as part of the assignment process.
